@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For You ♥</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>For You ❤️</h1>
+
+    <!-- Clickable folder -->
+    <button id="openFolder" class="folder-btn" aria-label="Open folder">
+      <div class="folder-top"></div>
+      <div class="folder-body">For-Girlfriend</div>
+    </button>
+
+    <p class="hint">Click the folder to open the GIF gallery</p>
+  </main>
+
+  <!-- Modal / gallery -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <button id="closeModal" class="close">✕</button>
+      <div id="gallery" class="gallery">
+        <!-- Images will be injected by JS -->
+      </div>
+      <div class="controls">
+        <button id="prev">◀ Prev</button>
+        <button id="next">Next ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // === CONFIG: add your gif/image URLs or local paths here ===
+    const images = [
+      // local example: "gifs/1.gif", "gifs/2.gif"
+      // or remote URLs: "https://example.com/hug.gif"
+
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcmR4YXJsaXdmbDRzbzM5MGFvaThzYzh6eWpuanQyamhyODcwZ250cSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/OPU6wzx8JrHna/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmQ3MHVpcjh2Y2M5djhpczVuOWJsdm55a284cGNteHRxNmpuaGdmYSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/SVBtN9x3NYru1EeyaR/giphy.gif",
+      "IMG_7393.PNG"
+    ];
+    // =========================================================
+
+    const openBtn = document.getElementById('openFolder');
+    const modal = document.getElementById('modal');
+    const closeBtn = document.getElementById('closeModal');
+    const gallery = document.getElementById('gallery');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+
+    let current = 0;
+
+    function showModal() {
+      modal.classList.remove('hidden');
+      modal.setAttribute('aria-hidden', 'false');
+      renderImage(current);
+    }
+    function hideModal() {
+      modal.classList.add('hidden');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function renderImage(index) {
+      const src = images[index];
+      gallery.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = `Gift ${index+1}`;
+      img.onload = () => {};
+      gallery.appendChild(img);
+    }
+
+    function prev() {
+      current = (current - 1 + images.length) % images.length;
+      renderImage(current);
+    }
+    function next() {
+      current = (current + 1) % images.length;
+      renderImage(current);
+    }
+
+    openBtn.addEventListener('click', showModal);
+    closeBtn.addEventListener('click', hideModal);
+    prevBtn.addEventListener('click', prev);
+    nextBtn.addEventListener('click', next);
+
+    // close modal on Escape or background click
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') hideModal(); });
+    modal.addEventListener('click', e => { if (e.target === modal) hideModal(); });
+  </script>
+</body>
+</html>
